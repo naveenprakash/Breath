@@ -1,221 +1,282 @@
 /**
- * Breath Interactivity & Animation Engine (MPA Edition)
+ * Kosai Studio — Interactive Engine (MPA Edition)
+ * Zero dependencies, works on any static host or local file:// protocol.
  */
 
+// ============================================================================
+// CENTRALIZED APPLE APP STORE LINKS
+// Paste your live App Store URLs below; every button on index.html and
+// breath.html updates automatically.
+// ============================================================================
+const KOSAI_APP_STORE_LINKS = {
+  breath: 'https://apps.apple.com/',   // Replace with Breath App Store URL (e.g. https://apps.apple.com/app/id...)
+  rolo: 'https://apps.apple.com/',     // Replace with Rolo App Store URL
+  waystone: 'https://apps.apple.com/', // Replace with Waystone App Store URL
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+  // 1. Hydrate Apple App Store Links
+  document.querySelectorAll('a[data-app-store]').forEach((link) => {
+    const appKey = link.getAttribute('data-app-store');
+    const configuredUrl = KOSAI_APP_STORE_LINKS[appKey];
+    if (configuredUrl) {
+      link.setAttribute('href', configuredUrl);
+    }
+  });
 
-  // --- Sticky Navigation Background Color Shift on Scroll ---
-  const header = document.querySelector('header');
+  // 2. Sticky Header Scroll State
+  const header = document.querySelector('.site-header');
   if (header) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) {
-        header.classList.add('bg-brandBg/95', 'shadow-lg', 'border-white/10');
-        header.classList.remove('bg-brandBg/80', 'border-white/5');
-      } else {
-        header.classList.remove('bg-brandBg/95', 'shadow-lg', 'border-white/10');
-        header.classList.add('bg-brandBg/80', 'border-white/5');
-      }
-    });
+    const updateHeaderState = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 16);
+    };
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
   }
 
-  // --- Mobile Drawer Navigation Menu Controls ---
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
+  // 3. Accessible Mobile Menu Drawer
+  const menuToggle = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-menu');
 
-  if (mobileMenuBtn && mobileMenu) {
-    function openMobileMenu() {
-      mobileMenu.classList.remove('hidden');
-      // Force browser reflow to trigger CSS animations smoothly
-      mobileMenu.offsetHeight; 
-      mobileMenu.classList.add('opacity-100', 'translate-y-0');
-      mobileMenu.classList.remove('opacity-0', '-translate-y-2');
-      mobileMenuBtn.setAttribute('aria-expanded', 'true');
-    }
+  if (menuToggle && mobileDrawer) {
+    const setDrawerOpen = (isOpen) => {
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileDrawer.hidden = !isOpen;
+    };
 
-    function closeMobileMenu() {
-      mobileMenu.classList.add('opacity-0', '-translate-y-2');
-      mobileMenu.classList.remove('opacity-100', 'translate-y-0');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      
-      // Wait for animation transitions to finish before completely hiding the container
-      setTimeout(() => {
-        if (mobileMenuBtn.getAttribute('aria-expanded') === 'false') {
-          mobileMenu.classList.add('hidden');
-        }
-      }, 300);
-    }
+    menuToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const currentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setDrawerOpen(!currentlyOpen);
+    });
 
-    mobileMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-      if (isExpanded) {
-        closeMobileMenu();
-      } else {
-        openMobileMenu();
+    document.addEventListener('click', (event) => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      if (isOpen && !event.target.closest('.site-header')) {
+        setDrawerOpen(false);
       }
     });
 
-    // Close mobile drawer when user taps outside the navbar area
-    document.addEventListener('click', (e) => {
-      const insideNavbar = e.target.closest('header');
-      if (!insideNavbar && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
-        closeMobileMenu();
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setDrawerOpen(false);
+        menuToggle.focus();
       }
     });
 
-    // Close mobile menu when links are clicked
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        closeMobileMenu();
-      });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawerOpen(false));
     });
   }
 
-  // --- Smooth Scroll Anchor Fallback ---
-  // If loaded with a hash in URL (e.g. index.html#features), scroll smoothly to it
-  if (window.location.hash) {
-    const targetHash = window.location.hash.substring(1);
-    const targetEl = document.getElementById(targetHash);
-    if (targetEl) {
-      setTimeout(() => {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 150);
-    }
-  }
-
-  // --- Screenshot Carousel / Slider Logic (Conditional on page structure) ---
-  const slidesContainer = document.getElementById('carousel-slides');
-  
-  if (slidesContainer) {
-    const dots = document.querySelectorAll('.carousel-dot');
+  // 4. Interactive Breath Screenshot Carousel (index.html & breath.html)
+  const slidesTrack = document.getElementById('carousel-slides');
+  if (slidesTrack) {
+    const slides = slidesTrack.querySelectorAll('.carousel-slide');
+    const screenTabs = document.querySelectorAll('.screen-tab');
     const prevBtn = document.getElementById('carousel-prev');
     const nextBtn = document.getElementById('carousel-next');
-    
-    let currentSlide = 0;
-    const totalSlides = dots.length;
-    let autoplayTimer = null;
+    const captionEl = document.getElementById('showcase-caption');
+    const frameContainer = slidesTrack.closest('.device-frame');
 
-    function updateCarousel() {
-      // Slide container translation
-      slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
-      
-      // Dots highlight
-      dots.forEach((dot, idx) => {
-        if (idx === currentSlide) {
-          dot.classList.add('bg-brandTeal', 'w-5');
-          dot.classList.remove('bg-white/20', 'w-2.5');
-        } else {
-          dot.classList.remove('bg-brandTeal', 'w-5');
-          dot.classList.add('bg-white/20', 'w-2.5');
-        }
+    const captions = [
+      'Breath launch screen — calm dark interface',
+      'Curated somatic rhythms with inhale/exhale timings',
+      'Local-only daily reminder scheduling',
+      'Session completion & optional Apple Health sync',
+    ];
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let autoplayId = null;
+
+    const updateCarousel = () => {
+      slidesTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      screenTabs.forEach((tab, idx) => {
+        const active = idx === currentIndex;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
       });
-    }
 
-    function nextSlide() {
-      currentSlide = (currentSlide + 1) % totalSlides;
+      if (captionEl && captions[currentIndex]) {
+        captionEl.textContent = captions[currentIndex];
+      }
+    };
+
+    const goToSlide = (index) => {
+      currentIndex = (index + totalSlides) % totalSlides;
       updateCarousel();
-    }
+    };
 
-    function prevSlide() {
-      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-      updateCarousel();
-    }
+    const startAutoplay = () => {
+      if (prefersReducedMotion || autoplayId !== null) return;
+      autoplayId = window.setInterval(() => goToSlide(currentIndex + 1), 5500);
+    };
 
-    // Button triggers
-    if (nextBtn && prevBtn) {
-      nextBtn.addEventListener('click', () => {
-        nextSlide();
-        resetAutoplay();
-      });
-      
+    const stopAutoplay = () => {
+      if (autoplayId !== null) {
+        window.clearInterval(autoplayId);
+        autoplayId = null;
+      }
+    };
+
+    const restartAutoplay = () => {
+      stopAutoplay();
+      startAutoplay();
+    };
+
+    if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        prevSlide();
-        resetAutoplay();
+        goToSlide(currentIndex - 1);
+        restartAutoplay();
       });
     }
 
-    // Bullet indicators click trigger
-    dots.forEach((dot, idx) => {
-      dot.addEventListener('click', () => {
-        currentSlide = idx;
-        updateCarousel();
-        resetAutoplay();
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        goToSlide(currentIndex + 1);
+        restartAutoplay();
+      });
+    }
+
+    screenTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        goToSlide(idx);
+        restartAutoplay();
       });
     });
 
-    // Autoplay functionality (pauses when user hovers or grabs the device)
-    function startAutoplay() {
-      if (autoplayTimer === null) {
-        autoplayTimer = setInterval(nextSlide, 5000);
-      }
-    }
-
-    function stopAutoplay() {
-      if (autoplayTimer !== null) {
-        clearInterval(autoplayTimer);
-        autoplayTimer = null;
-      }
-    }
-
-    function resetAutoplay() {
-      stopAutoplay();
-      startAutoplay();
-    }
-
-    // Hover states to pause/resume autoplay
-    const frameContainer = slidesContainer.closest('.relative');
     if (frameContainer) {
       frameContainer.addEventListener('mouseenter', stopAutoplay);
       frameContainer.addEventListener('mouseleave', startAutoplay);
+      frameContainer.addEventListener('focusin', stopAutoplay);
+      frameContainer.addEventListener('focusout', startAutoplay);
+      frameContainer.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          goToSlide(currentIndex - 1);
+          restartAutoplay();
+        } else if (event.key === 'ArrowRight') {
+          goToSlide(currentIndex + 1);
+          restartAutoplay();
+        }
+      });
     }
 
-    // --- Mobile Touch Swiping Gestures Support for Carousel ---
+    // Touch swipe support
     let touchStartX = 0;
-    let touchEndX = 0;
+    slidesTrack.addEventListener(
+      'touchstart',
+      (event) => {
+        touchStartX = event.changedTouches[0].screenX;
+        stopAutoplay();
+      },
+      { passive: true }
+    );
 
-    slidesContainer.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      stopAutoplay();
-    }, { passive: true });
+    slidesTrack.addEventListener(
+      'touchend',
+      (event) => {
+        const touchEndX = event.changedTouches[0].screenX;
+        const delta = touchStartX - touchEndX;
+        if (Math.abs(delta) > 45) {
+          goToSlide(delta > 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+        startAutoplay();
+      },
+      { passive: true }
+    );
 
-    slidesContainer.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      handleSwipeGesture();
-      startAutoplay();
-    }, { passive: true });
-
-    function handleSwipeGesture() {
-      const swipeThreshold = 50; // Minimum pixels to register as swipe
-      const difference = touchStartX - touchEndX;
-
-      if (difference > swipeThreshold) {
-        // Swiped Left -> Load next screen
-        nextSlide();
-      } else if (difference < -swipeThreshold) {
-        // Swiped Right -> Load previous screen
-        prevSlide();
-      }
-    }
-
-    // Initial runs
     updateCarousel();
     startAutoplay();
   }
 
-  // Smooth scroll trigger for home page local hashes (e.g. #features)
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href').substring(1);
-      const targetEl = document.getElementById(targetId);
-      
-      if (targetEl) {
-        e.preventDefault();
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        
-        // Push hash state to URL cleanly without page jump
-        history.pushState(null, null, `#${targetId}`);
+  // 5. Copy Support Email Button
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyStatus = document.getElementById('copy-email-status');
+  if (copyBtn && copyStatus) {
+    const emailAddress = 'naveenprakash1321@iCloud.com';
+    let resetTimer = null;
+
+    const showCopiedState = () => {
+      copyStatus.textContent = 'Copied to clipboard';
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        copyStatus.textContent = '';
+      }, 2500);
+    };
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(emailAddress);
+          showCopiedState();
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = emailAddress;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showCopiedState();
+        }
+      } catch {
+        copyStatus.textContent = 'Email: ' + emailAddress;
       }
     });
-  });
+  }
 
+  // 6. Privacy Policy Page: Print Button & Scroll-Spy (privacy.html)
+  const printBtn = document.getElementById('print-policy-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+  }
+
+  const policySections = document.querySelectorAll('.policy-section[id]');
+  const tocLinks = document.querySelectorAll('.privacy-toc__link');
+  const regionPills = document.querySelectorAll('.region-pill');
+
+  if (policySections.length > 0 && (tocLinks.length > 0 || regionPills.length > 0)) {
+    const setActiveSection = (sectionId) => {
+      tocLinks.forEach((link) => {
+        const matches = link.getAttribute('href') === `#${sectionId}`;
+        link.classList.toggle('is-active', matches);
+      });
+      regionPills.forEach((pill) => {
+        const matches = pill.getAttribute('href') === `#${sectionId}`;
+        pill.classList.toggle('is-active', matches);
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSection(entry.target.id);
+            }
+          });
+        },
+        {
+          rootMargin: '-18% 0px -68% 0px',
+          threshold: 0,
+        }
+      );
+
+      policySections.forEach((section) => observer.observe(section));
+    }
+
+    // Immediate highlight feedback on click
+    [...tocLinks, ...regionPills].forEach((anchor) => {
+      anchor.addEventListener('click', () => {
+        const href = anchor.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          setActiveSection(href.slice(1));
+        }
+      });
+    });
+  }
 });

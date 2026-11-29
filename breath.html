@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breath by Kosai — Somatic Mindfulness for iOS</title>
+  <meta name="description" content="Restore neurological balance, lower heart rate, and clear mental fog using scientifically verified breathing rhythms. Built by Kosai with 100% on-device privacy.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Kosai Home">
+        <svg class="brand-mark__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="2.25" fill="#38DEC2"/>
+        </svg>
+        <span class="brand-mark__name">Kosai</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html#apps" class="nav-link">Apps</a>
+        <a href="breath.html" class="nav-link is-active" aria-current="page">Breath</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://apps.apple.com/"
+          data-app-store="breath"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary btn--sm header-cta"
+        >
+          App Store
+        </a>
+        <button
+          id="mobile-menu-btn"
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-drawer" hidden>
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+        <a href="index.html#apps" class="mobile-drawer__link">Apps</a>
+        <a href="breath.html" class="mobile-drawer__link is-active" aria-current="page">Breath</a>
+        <a href="privacy.html" class="mobile-drawer__link">Privacy Policy</a>
+        <a href="index.html#contact" class="mobile-drawer__link">Contact</a>
+      </nav>
+      <a
+        href="https://apps.apple.com/"
+        data-app-store="breath"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary mobile-drawer__cta"
+      >
+        Download Breath on the App Store
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container page-breadcrumb">
+      <a href="index.html" class="back-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="m12 19-7-7 7-7"/>
+        </svg>
+        <span>Back to Kosai</span>
+      </a>
+    </div>
+
+    <!-- Breath Dedicated Hero -->
+    <section class="hero-section" style="padding-top: 32px;">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="app-flagship__identity" style="margin-bottom: 4px;">
+            <div class="app-icon-slot app-icon-slot--breath">
+              <img src="assets/logo.svg" alt="Breath app icon" width="64" height="64">
+            </div>
+            <div>
+              <span class="mono-spec" style="color: var(--accent-breath);">Breath by Kosai</span>
+              <div class="app-meta">
+                <span>Somatic Mindfulness · iOS</span>
+                <span class="status-tag status-tag--live">On-Device Only</span>
+              </div>
+            </div>
+          </div>
+
+          <h1 class="display-title">Find Your Center.</h1>
+
+          <p class="lead-copy">
+            Restore neurological balance, lower heart rate, and clear mental fog using scientifically verified breathing rhythms. Breath pairs calm visual pacing with local daily reminders and optional Apple Health sync—without ever sending your wellness logs to a server.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://apps.apple.com/"
+              data-app-store="breath"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.22.67-2.94 1.5-.64.73-1.2 1.87-1.05 2.99 1.12.09 2.26-.56 2.98-1.43Z"/>
+              </svg>
+              <span>Download on the App Store</span>
+            </a>
+
+            <a href="privacy.html" class="text-link">
+              <span>Privacy guarantee</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Breath iPhone Showcase -->
+        <div class="showcase-column">
+          <div class="device-frame" tabindex="0" aria-label="Interactive preview of the Breath app. Use left and right arrow keys to switch screens.">
+            <div class="device-notch" aria-hidden="true"></div>
+            <div class="device-viewport">
+              <div id="carousel-slides" class="carousel-track">
+                <div class="carousel-slide">
+                  <img src="assets/screen1.png" alt="Breath app launch screen showing the Find Your Center wordmark" width="470" height="1024" loading="eager">
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/screen2.png" alt="Breath app dashboard listing Simple Calm Breathing and Smell the Flower sessions" width="470" height="1024" loading="lazy">
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/screen3.png" alt="Breath daily reminder modal showing local notification schedule at 8:00 AM" width="470" height="1024" loading="lazy">
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/screen4.png" alt="Breath session completed summary showing 2 minutes, 12 cycles, and Apple Health sync" width="470" height="1024" loading="lazy">
+                </div>
+              </div>
+
+              <button id="carousel-prev" class="carousel-arrow carousel-arrow--prev" type="button" aria-label="Previous Breath screen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <button id="carousel-next" class="carousel-arrow carousel-arrow--next" type="button" aria-label="Next Breath screen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="screen-switcher" role="tablist" aria-label="Breath screen selector">
+            <button class="screen-tab is-active" type="button" role="tab" aria-selected="true">Splash</button>
+            <button class="screen-tab" type="button" role="tab" aria-selected="false">Rhythms</button>
+            <button class="screen-tab" type="button" role="tab" aria-selected="false">Reminders</button>
+            <button class="screen-tab" type="button" role="tab" aria-selected="false">Summary</button>
+          </div>
+          <p id="showcase-caption" class="showcase-caption">Breath launch screen — calm dark interface</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Breath Capabilities (Hairline Strip) -->
+    <section class="section-band section-band--subtle">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-heading">Designed for a two-minute reset</h2>
+            <p class="lead-copy" style="margin-top: 10px;">
+              Calm, tactile controls built around evidence-based breathing patterns rather than noisy wellness feeds.
+            </p>
+          </div>
+        </div>
+
+        <div class="breath-features-strip">
+          <div class="breath-feature-col">
+            <h3 class="breath-feature-col__title">Somatic Breathing</h3>
+            <p class="breath-feature-col__text">
+              Scientifically verified breathing cadences—such as 4-second inhales and extended 6-second exhales—to settle racing thoughts and down-regulate your nervous system.
+            </p>
+          </div>
+
+          <div class="breath-feature-col">
+            <h3 class="breath-feature-col__title">Daily Reminders</h3>
+            <p class="breath-feature-col__text">
+              Schedule gentle daily pause prompts directly on your phone using local iOS notifications, with zero push-notification servers involved.
+            </p>
+          </div>
+
+          <div class="breath-feature-col">
+            <h3 class="breath-feature-col__title">Apple Health Sync</h3>
+            <p class="breath-feature-col__text">
+              Optionally log completed mindfulness minutes straight to Apple Health via HealthKit. Your health records stay exclusively on your device.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Support Strip -->
+    <section class="section-band">
+      <div class="container">
+        <div class="contact-band">
+          <div class="contact-band__copy">
+            <h2 class="section-heading" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">Private by design, supported directly</h2>
+            <p class="lead-copy" style="font-size: 0.98rem;">
+              Breath collects zero personal data and sends zero bytes to remote servers. Have a question about the app? Reach out anytime.
+            </p>
+          </div>
+
+          <div class="contact-band__actions">
+            <a href="privacy.html" class="btn btn--secondary">Read Privacy Policy</a>
+            <a href="mailto:naveenprakash1321@iCloud.com" class="btn btn--primary">naveenprakash1321@iCloud.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-copy">© 2026 Kosai. All rights reserved.</span>
+        <span class="meta-line">Independent local-first software — Breath, Rolo, Waystone.</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="index.html#apps">Apps</a>
+        <a href="breath.html" class="is-active" aria-current="page">Breath</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

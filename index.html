@@ -1,321 +1,427 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Breath — Somatic Mindfulness App</title>
-  <meta name="description" content="Restore neurological balance, lower heart rate, and clear mental fog using scientifically verified breathing rhythms.">
-  
-  <!-- Tailwind CSS Play CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandBg: '#121520',
-            brandCard: '#1A1D2A',
-            brandLavender: '#B0CEFF',
-            brandTeal: '#38DEC2',
-            brandPink: '#F26699',
-            brandNavy: '#242E69',
-          },
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
-          backdropBlur: {
-            xs: '2px',
-          }
-        }
-      }
-    }
-  </script>
+  <title>Kosai — Quiet Local-First Apps for iOS</title>
+  <meta name="description" content="Kosai is an independent app studio building calm, local-first iOS software—including Breath, Rolo, and Waystone—with zero backend servers and zero data collection.">
 
-  <!-- Custom CSS file for special transitions, animations & custom glassmorphism details -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Fonts: Source Serif 4 (Editorial Display), Manrope (Body), JetBrains Mono (Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
-<body class="bg-brandBg text-white font-sans h-full flex flex-col selection:bg-brandPink/30 selection:text-white antialiased">
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Bar (Sticky) -->
-  <header class="sticky top-0 z-50 w-full border-b border-white/5 bg-brandBg/80 backdrop-blur-md transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      
-      <!-- Left side: App Logo and Name -->
-      <a href="index.html" class="flex items-center space-x-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brandTeal rounded-lg px-2 py-1">
-        <div class="relative w-9 h-9 flex items-center justify-center bg-brandNavy/30 rounded-lg border border-brandLavender/20 group-hover:border-brandTeal/40 transition-colors duration-300">
-          <div class="absolute inset-0 bg-brandTeal/10 rounded-lg blur-sm group-hover:bg-brandTeal/20 transition-all duration-300"></div>
-          <!-- Wind waves logo matching the app's splash icon -->
-         <img src="assets/logo.svg" alt="Breath App Logo" width="200" height="200" />
-
-        </div>
-        <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white to-brandLavender bg-clip-text text-transparent">Breath</span>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Kosai Home">
+        <svg class="brand-mark__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="2.25" fill="#38DEC2"/>
+        </svg>
+        <span class="brand-mark__name">Kosai</span>
       </a>
 
-      <!-- Center: Nav links -->
-      <nav class="hidden md:flex items-center space-x-8">
-        <a href="#features" class="nav-link text-sm text-brandLavender/80 hover:text-white transition-colors duration-300 focus:outline-none focus-visible:text-brandTeal font-medium">Features</a>
-        <a href="#contact" class="nav-link text-sm text-brandLavender/80 hover:text-white transition-colors duration-300 focus:outline-none focus-visible:text-brandTeal font-medium">Contact</a>
-        <a href="privacy.html" class="nav-link text-sm text-brandLavender/80 hover:text-white transition-colors duration-300 focus:outline-none focus-visible:text-brandTeal font-medium">Privacy Policy</a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#apps" class="nav-link">Apps</a>
+        <a href="breath.html" class="nav-link">Breath</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <!-- Right side: CTA Button & Mobile Menu Toggle -->
-      <div class="flex items-center space-x-4">
-        <a href="#download-section" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold tracking-wide bg-gradient-to-r from-brandPink to-pink-500 hover:from-pink-500 hover:to-brandPink text-white shadow-lg shadow-brandPink/15 hover:shadow-brandPink/30 transition-all duration-300 transform hover:-translate-y-[1px] active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-brandPink/50">
-          Download App
-        </a>
-        <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-brandLavender hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-brandTeal">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/>
+      <div class="header-actions">
+        <a href="#apps" class="btn btn--primary btn--sm header-cta">Explore Apps</a>
+        <button
+          id="mobile-menu-btn"
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
         </button>
       </div>
-
     </div>
 
-    <!-- Mobile Drawer Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden w-full border-t border-white/5 bg-brandBg/95 backdrop-blur-lg px-6 py-6 space-y-4 absolute top-20 left-0 shadow-2xl transition-all duration-300 opacity-0 transform -translate-y-2">
-      <a href="#features" class="block py-2 text-base text-brandLavender/80 hover:text-white font-medium focus:outline-none">Features</a>
-      <a href="#contact" class="block py-2 text-base text-brandLavender/80 hover:text-white font-medium focus:outline-none">Contact</a>
-      <a href="privacy.html" class="block py-2 text-base text-brandLavender/80 hover:text-white font-medium focus:outline-none">Privacy Policy</a>
-      <hr class="border-white/5 my-2">
-      <a href="#download-section" class="flex w-full items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-brandPink to-pink-500 text-white shadow-lg shadow-brandPink/10">
-        Download App
-      </a>
+    <div id="mobile-menu" class="mobile-drawer" hidden>
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+        <a href="#apps" class="mobile-drawer__link">Apps</a>
+        <a href="breath.html" class="mobile-drawer__link">Breath</a>
+        <a href="privacy.html" class="mobile-drawer__link">Privacy Policy</a>
+        <a href="#contact" class="mobile-drawer__link">Contact</a>
+      </nav>
+      <a href="#apps" class="btn btn--primary mobile-drawer__cta">Explore Apps</a>
     </div>
   </header>
 
-  <!-- HOME VIEW (Landing Page) -->
-  <main id="home-view" class="spa-view flex-grow focus:outline-none" tabindex="-1">
-    
+  <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
-    <section class="max-w-7xl mx-auto px-6 pt-12 pb-24 md:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative overflow-hidden">
-      <!-- Glow background blobs -->
-      <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-brandTeal/5 blur-[128px] pointer-events-none"></div>
-      <div class="absolute top-1/2 -right-40 w-96 h-96 rounded-full bg-brandPink/5 blur-[128px] pointer-events-none"></div>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="hero-kicker__dot" aria-hidden="true"></span>
+            <span>Kosai Studio · Local-First iOS</span>
+          </div>
 
-      <!-- Left Column: Copy & Actions -->
-      <div class="lg:col-span-7 flex flex-col space-y-8 text-left z-10">
-        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brandTeal/10 border border-brandTeal/20 text-brandTeal text-xs font-semibold tracking-wider uppercase w-fit self-start animate-fade-in">
-          <span>✨ Somatic Mindfulness App</span>
+          <h1 class="display-title">
+            Quiet software that stays on your device.
+          </h1>
+
+          <p class="lead-copy">
+            Kosai builds calm, focused mobile applications crafted for everyday clarity. Every Kosai app runs entirely offline on your phone—with zero backend servers, zero user accounts, and zero data collection.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#apps" class="btn btn--primary">Explore the suite</a>
+            <a href="privacy.html" class="text-link">
+              <span>Read our global privacy policy</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-suite-strip">
+            <span class="hero-suite-strip__label">Current &amp; upcoming apps:</span>
+            <div class="hero-suite-links">
+              <a href="breath.html" class="suite-pill-link">
+                <span class="suite-dot suite-dot--breath" aria-hidden="true"></span>
+                <span>Breath</span>
+              </a>
+              <a href="#app-rolo" class="suite-pill-link">
+                <span class="suite-dot suite-dot--rolo" aria-hidden="true"></span>
+                <span>Rolo</span>
+              </a>
+              <a href="#app-waystone" class="suite-pill-link">
+                <span class="suite-dot suite-dot--waystone" aria-hidden="true"></span>
+                <span>Waystone</span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white animate-slide-up">
-          Find Your Center.<br>
-          <span class="bg-gradient-to-r from-brandTeal via-[#a5c4f7] to-brandPink bg-clip-text text-transparent">Restore Deep Balance.</span>
-        </h1>
+        <!-- Sculpted iPhone Showcase for Flagship App: Breath -->
+        <div class="showcase-column">
+          <div class="device-frame" tabindex="0" aria-label="Interactive preview of the Breath app. Use left and right arrow keys to switch screens.">
+            <div class="device-notch" aria-hidden="true"></div>
+            <div class="device-viewport">
+              <div id="carousel-slides" class="carousel-track">
+                <div class="carousel-slide">
+                  <img src="assets/screen1.png" alt="Breath app launch screen showing the Find Your Center wordmark" width="470" height="1024" loading="eager">
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/screen2.png" alt="Breath app dashboard listing Simple Calm Breathing and Smell the Flower sessions" width="470" height="1024" loading="lazy">
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/screen3.png" alt="Breath daily reminder modal showing local notification schedule at 8:00 AM" width="470" height="1024" loading="lazy">
+                </div>
+                <div class="carousel-slide">
+                  <img src="assets/screen4.png" alt="Breath session completed summary showing 2 minutes, 12 cycles, and Apple Health sync" width="470" height="1024" loading="lazy">
+                </div>
+              </div>
 
-        <p class="text-lg text-brandLavender/80 leading-relaxed max-w-xl animate-slide-up duration-500">
-          Restore neurological balance, lower heart rate, and clear mental fog using scientifically verified breathing rhythms. Cultivate deep somatic mindfulness and build a daily pause habit.
-        </p>
-
-        <!-- CTA Download Area -->
-        <div id="download-section" class="flex flex-col sm:flex-row gap-4 pt-4 animate-slide-up duration-700">
-          <!-- Get it on iOS -->
-          <a href="#" class="flex items-center justify-center space-x-3 px-6 py-3.5 rounded-2xl bg-brandCard hover:bg-white/5 border border-white/10 hover:border-brandTeal/40 transition-all duration-300 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-brandTeal/50 group">
-            <svg class="w-6 h-6 text-white group-hover:text-brandTeal transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.22.67-2.94 1.5-.64.73-1.2 1.87-1.05 2.99 1.12.09 2.26-.56 2.98-1.43Z"/>
-            </svg>
-            <div class="text-left leading-none">
-              <span class="text-[10px] text-brandLavender/60 uppercase font-semibold tracking-wider block">Get it on</span>
-              <span class="text-sm font-bold text-white block mt-0.5">App Store</span>
+              <button id="carousel-prev" class="carousel-arrow carousel-arrow--prev" type="button" aria-label="Previous Breath screen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"/>
+                </svg>
+              </button>
+              <button id="carousel-next" class="carousel-arrow carousel-arrow--next" type="button" aria-label="Next Breath screen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
             </div>
+          </div>
+
+          <div class="screen-switcher" role="tablist" aria-label="Breath screen selector">
+            <button class="screen-tab is-active" type="button" role="tab" aria-selected="true">Splash</button>
+            <button class="screen-tab" type="button" role="tab" aria-selected="false">Rhythms</button>
+            <button class="screen-tab" type="button" role="tab" aria-selected="false">Reminders</button>
+            <button class="screen-tab" type="button" role="tab" aria-selected="false">Summary</button>
+          </div>
+          <p id="showcase-caption" class="showcase-caption">Breath launch screen — calm dark interface</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kosai App Suite (#apps) -->
+    <section id="apps" class="section-band section-band--subtle">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-heading">The Kosai Suite</h2>
+            <p class="lead-copy" style="margin-top: 10px;">
+              Three distinct tools built under one architectural principle: your mind and personal records belong exclusively on your phone.
+            </p>
+          </div>
+          <span class="mono-spec">0 servers · 100% on-device</span>
+        </div>
+
+        <!-- Flagship App: Breath -->
+        <article id="app-breath" class="app-flagship">
+          <div>
+            <div class="app-flagship__identity">
+              <div class="app-icon-slot app-icon-slot--breath">
+                <img src="assets/logo.svg" alt="Breath app icon" width="64" height="64">
+              </div>
+              <div>
+                <h3 class="app-title">Breath</h3>
+                <div class="app-meta">
+                  <span>Somatic Mindfulness · iOS</span>
+                  <span class="status-tag status-tag--live">Available</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="app-desc">
+              Scientifically grounded breathing rhythms to lower heart rate, clear mental fog, and restore neurological balance—paired with gentle local reminders and optional on-device Apple Health sync.
+            </p>
+
+            <div class="app-actions">
+              <a
+                href="https://apps.apple.com/"
+                data-app-store="breath"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+                aria-label="Download Breath on the Apple App Store"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.22.67-2.94 1.5-.64.73-1.2 1.87-1.05 2.99 1.12.09 2.26-.56 2.98-1.43Z"/>
+                </svg>
+                <span>Download on the App Store</span>
+              </a>
+
+              <a href="breath.html" class="text-link">
+                <span>Explore Breath</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="flagship-specs" aria-label="Breath key specifications">
+            <div class="flagship-spec-row">
+              <span class="flagship-spec-row__key">Guided Cadences</span>
+              <span class="flagship-spec-row__val mono-spec">4s in · 6s out</span>
+            </div>
+            <div class="flagship-spec-row">
+              <span class="flagship-spec-row__key">Apple HealthKit</span>
+              <span class="flagship-spec-row__val">Optional local sync</span>
+            </div>
+            <div class="flagship-spec-row">
+              <span class="flagship-spec-row__key">Daily Reminders</span>
+              <span class="flagship-spec-row__val">Offline OS schedules</span>
+            </div>
+            <div class="flagship-spec-row">
+              <span class="flagship-spec-row__key">Data Sent to Cloud</span>
+              <span class="flagship-spec-row__val mono-spec">0 bytes</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Companion Apps Shelf: Rolo & Waystone -->
+        <div class="app-companions">
+          <!-- Rolo -->
+          <article id="app-rolo" class="companion-panel">
+            <div>
+              <div class="companion-panel__head">
+                <div class="app-icon-slot app-icon-slot--rolo">
+                  <!-- Replace SVG below with <img src="assets/rolo-icon.png" alt="Rolo app icon"> -->
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 4v3"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="app-title app-title--sm">Rolo</h3>
+                  <div class="app-meta">
+                    <span>Personal Utility · iOS</span>
+                    <span class="status-tag">Local-First</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Replace with final Rolo description -->
+              <p class="app-desc">
+                A focused, distraction-free personal utility designed for effortless daily flow. Built to run completely offline with all of your notes, lists, and settings stored privately inside your phone.
+              </p>
+            </div>
+
+            <div class="app-actions" style="margin-top: 0;">
+              <a
+                href="https://apps.apple.com/"
+                data-app-store="rolo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary"
+                aria-label="Download Rolo on the Apple App Store"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.22.67-2.94 1.5-.64.73-1.2 1.87-1.05 2.99 1.12.09 2.26-.56 2.98-1.43Z"/>
+                </svg>
+                <span>Download on the App Store</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Waystone -->
+          <article id="app-waystone" class="companion-panel">
+            <div>
+              <div class="companion-panel__head">
+                <div class="app-icon-slot app-icon-slot--waystone">
+                  <!-- Replace SVG below with <img src="assets/waystone-icon.png" alt="Waystone app icon"> -->
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3 5 19l7-3 7 3-7-16Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="app-title app-title--sm">Waystone</h3>
+                  <div class="app-meta">
+                    <span>Mindful Tracking · iOS</span>
+                    <span class="status-tag">Local-First</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Replace with final Waystone description -->
+              <p class="app-desc">
+                A calm companion for capturing milestones, directions, and quiet progress at your own pace. Engineered with zero backend servers so your personal records never leave your device.
+              </p>
+            </div>
+
+            <div class="app-actions" style="margin-top: 0;">
+              <a
+                href="https://apps.apple.com/"
+                data-app-store="waystone"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--secondary"
+                aria-label="Download Waystone on the Apple App Store"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.22.67-2.94 1.5-.64.73-1.2 1.87-1.05 2.99 1.12.09 2.26-.56 2.98-1.43Z"/>
+                </svg>
+                <span>Download on the App Store</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="workshop-note">
+          <span>More applications are currently in the Kosai workshop. Every future release shares the same zero-server foundation.</span>
+          <a href="privacy.html" class="text-link" style="font-size: 0.88rem;">
+            <span>See covered apps in Privacy Policy</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
           </a>
+        </div>
+      </div>
+    </section>
 
-          <!-- Get it on Android -->
-          <a href="#" class="flex items-center justify-center space-x-3 px-6 py-3.5 rounded-2xl bg-brandCard hover:bg-white/5 border border-white/10 hover:border-brandPink/40 transition-all duration-300 hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-brandPink/50 group">
-            <svg class="w-6 h-6 text-white group-hover:text-brandPink transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M3 5.277c0-.987.79-1.637 1.83-1.637.288 0 .584.067.87.202l12.836 7.426c.712.41 1.064 1.1 1.064 1.732 0 .633-.352 1.323-1.064 1.733L5.7 22.16c-.286.134-.582.202-.87.202-1.04 0-1.83-.65-1.83-1.637V5.277ZM17.472 13l-3.342-1.93L13 13.25l1.13 1.68 3.342-1.93Zm-5.836-3.37L5 5.093v7.352l6.636-2.815Zm0 6.74L5 20.907v-7.352l6.636 2.815Z"/>
+    <!-- Privacy-by-Architecture Ledger (#architecture) -->
+    <section id="architecture" class="section-band">
+      <div class="container privacy-ledger">
+        <div class="privacy-ledger__intro">
+          <h2 class="section-heading">No servers. No accounts. Nothing to leak.</h2>
+          <p class="lead-copy">
+            Most apps promise privacy inside a policy while streaming telemetry in the background. Kosai removes the backend altogether—so your data stays strictly inside your phone.
+          </p>
+          <a href="privacy.html" class="text-link">
+            <span>Read Global Privacy Policy (USA, EU, UK, China &amp; Worldwide)</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
             </svg>
-            <div class="text-left leading-none">
-              <span class="text-[10px] text-brandLavender/60 uppercase font-semibold tracking-wider block">Get it on</span>
-              <span class="text-sm font-bold text-white block mt-0.5">Google Play</span>
-            </div>
           </a>
         </div>
-      </div>
 
-      <!-- Right Column: Interactive Phone Mockup Showcase -->
-      <div class="lg:col-span-5 flex flex-col items-center justify-center relative w-full z-10 lg:pl-6">
-        <!-- Mockup shadows and back glowing ring -->
-        <div class="absolute w-[300px] h-[300px] rounded-full bg-gradient-to-tr from-brandPink/20 to-brandTeal/20 filter blur-3xl opacity-60 animate-pulse pointer-events-none"></div>
-
-        <!-- Glassmorphism Device Frame Mockup -->
-        <div class="relative w-[280px] h-[580px] rounded-[48px] border-[6px] border-white/10 bg-[#161a29]/80 backdrop-blur-2xl shadow-2xl p-3 flex flex-col justify-between items-center overflow-hidden">
-          <!-- Dynamic Island Notch -->
-          <div class="absolute top-5 w-28 h-6 bg-black rounded-full z-30 flex items-center justify-center">
-            <div class="w-2.5 h-2.5 bg-neutral-900 rounded-full ml-auto mr-4 border border-white/5"></div>
+        <div class="ledger-rows">
+          <div class="ledger-row">
+            <h3 class="ledger-row__title">On-Device Execution</h3>
+            <p class="ledger-row__desc">
+              All sessions, reminders, timers, and personal preferences execute strictly within your device's encrypted local sandbox.
+            </p>
           </div>
-
-          <!-- Glass Frame Highlight -->
-          <div class="absolute inset-0 rounded-[42px] border border-white/10 pointer-events-none z-20"></div>
-
-          <!-- Carousel Screen Viewport -->
-          <div class="relative w-full h-full rounded-[38px] overflow-hidden bg-brandBg flex items-center justify-center">
-            
-            <!-- Slides wrapper -->
-            <div id="carousel-slides" class="flex w-full h-full transition-transform duration-500 ease-out cursor-grab active:cursor-grabbing">
-              <!-- Slide 1: Splash / Brand Logo Screen -->
-              <div class="min-w-full h-full select-none flex justify-center items-center relative">
-                <img src="assets/screen1.png" alt="Breath App Splash Screen" class="w-full h-full object-cover">
-              </div>
-
-              <!-- Slide 2: Exercise List Screen -->
-              <div class="min-w-full h-full select-none flex justify-center items-center relative">
-                <img src="assets/screen2.png" alt="Breath App Dashboard & Exercises" class="w-full h-full object-cover">
-              </div>
-
-              <!-- Slide 3: Daily Reminder Modal Screen -->
-              <div class="min-w-full h-full select-none flex justify-center items-center relative">
-                <img src="assets/screen3.png" alt="Breath App Daily Reminders Configuration" class="w-full h-full object-cover">
-              </div>
-
-              <!-- Slide 4: Session Completed Screen -->
-              <div class="min-w-full h-full select-none flex justify-center items-center relative">
-                <img src="assets/screen4.png" alt="Breath App Session Completion Summary" class="w-full h-full object-cover">
-              </div>
-            </div>
-
-            <!-- Left/Right Overlay controls for quick desktop click (subtle) -->
-            <button id="carousel-prev" aria-label="Previous Slide" class="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-brandBg/60 border border-white/10 text-white hover:bg-brandPink hover:text-white transition-all duration-300 opacity-0 hover:opacity-100 focus:opacity-100 z-30">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <button id="carousel-next" aria-label="Next Slide" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-brandBg/60 border border-white/10 text-white hover:bg-brandTeal hover:text-brandBg transition-all duration-300 opacity-0 hover:opacity-100 focus:opacity-100 z-30">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </button>
-
+          <div class="ledger-row">
+            <h3 class="ledger-row__title">Zero Backend Servers</h3>
+            <p class="ledger-row__desc">
+              Kosai operates no cloud databases, no analytics pipelines, no third-party crash trackers, and no advertising SDKs.
+            </p>
           </div>
-        </div>
-
-        <!-- Carousel Indicators (Dots) -->
-        <div class="flex items-center space-x-2.5 mt-6">
-          <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-brandTeal transition-all duration-300" aria-label="Go to slide 1"></button>
-          <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300" aria-label="Go to slide 2"></button>
-          <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300" aria-label="Go to slide 3"></button>
-          <button class="carousel-dot w-2.5 h-2.5 rounded-full bg-white/20 hover:bg-white/40 transition-all duration-300" aria-label="Go to slide 4"></button>
+          <div class="ledger-row">
+            <h3 class="ledger-row__title">You Hold the Delete Key</h3>
+            <p class="ledger-row__desc">
+              Clearing app storage or uninstalling any Kosai application immediately and permanently removes all locally saved records.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Features Section (#features) -->
-    <section id="features" class="max-w-7xl mx-auto px-6 py-20 relative scroll-mt-24 border-t border-white/5">
-      <div class="absolute top-0 right-0 w-80 h-80 rounded-full bg-brandTeal/5 blur-[100px] pointer-events-none"></div>
-
-      <!-- Section Title & Subheading -->
-      <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
-          Somatic Rhythms For Your Mind
-        </h2>
-        <p class="text-base text-brandLavender/70 leading-relaxed">
-          Designed by neurologists and clinical breathwork instructors, Breath combines scientific biology with elegant mobile micro-practices.
-        </p>
-      </div>
-
-      <!-- Features Card Grid (Exactly 3 Cards) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <!-- Feature 1: Somatic Breathing -->
-        <div class="flex flex-col p-8 rounded-3xl bg-brandCard/40 border border-white/5 hover:border-brandTeal/30 hover:bg-brandCard/60 hover:-translate-y-1 transition-all duration-300 focus-within:ring-2 focus-within:ring-brandTeal/50 group outline-none">
-          <div class="w-12 h-12 rounded-2xl bg-brandTeal/10 border border-brandTeal/20 text-brandTeal flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <!-- Lungs/Air Icon -->
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0-7 3.5 3.5 0 0 0-3.5 3.5v.5" />
-              <path d="M2 14h18.5a3.5 3.5 0 0 0 0-7 3.5 3.5 0 0 0-3.5 3.5v.5" />
-              <path d="M2 20h12a3.5 3.5 0 0 0 0-7 3.5 3.5 0 0 0-3.5 3.5v.5" />
-            </svg>
+    <!-- Contact & Support (#contact) -->
+    <section id="contact" class="section-band section-band--subtle">
+      <div class="container">
+        <div class="contact-band">
+          <div class="contact-band__copy">
+            <h2 class="section-heading" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">Need help with a Kosai app?</h2>
+            <p class="lead-copy" style="font-size: 0.98rem;">
+              Have questions, feature feedback, or regional privacy inquiries for Breath, Rolo, or Waystone? Reach out directly.
+            </p>
           </div>
-          <h3 class="text-xl font-bold text-white mb-3">Somatic Breathing</h3>
-          <p class="text-sm text-brandLavender/70 leading-relaxed">
-            Scientific breathing rhythms designed to regulate your nervous system in seconds.
-          </p>
-        </div>
 
-        <!-- Feature 2: Daily Reminders -->
-        <div class="flex flex-col p-8 rounded-3xl bg-brandCard/40 border border-white/5 hover:border-brandPink/30 hover:bg-brandCard/60 hover:-translate-y-1 transition-all duration-300 focus-within:ring-2 focus-within:ring-brandPink/50 group outline-none">
-          <div class="w-12 h-12 rounded-2xl bg-brandPink/10 border border-brandPink/20 text-brandPink flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <!-- Notification Clock/Bell Icon -->
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
+          <div class="contact-band__actions">
+            <a href="mailto:naveenprakash1321@iCloud.com" class="btn btn--primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span>naveenprakash1321@iCloud.com</span>
+            </a>
+
+            <button id="copy-email-btn" type="button" class="btn btn--secondary">Copy email</button>
+            <span id="copy-email-status" class="copy-feedback" role="status" aria-live="polite"></span>
           </div>
-          <h3 class="text-xl font-bold text-white mb-3">Daily Reminders</h3>
-          <p class="text-sm text-brandLavender/70 leading-relaxed">
-            Schedule your daily pauses to build a consistent mindfulness habit.
-          </p>
         </div>
-
-        <!-- Feature 3: Apple Health Sync -->
-        <div class="flex flex-col p-8 rounded-3xl bg-brandCard/40 border border-white/5 hover:border-brandLavender/30 hover:bg-brandCard/60 hover:-translate-y-1 transition-all duration-300 focus-within:ring-2 focus-within:ring-brandLavender/50 group outline-none">
-          <div class="w-12 h-12 rounded-2xl bg-brandLavender/10 border border-brandLavender/20 text-brandLavender flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-            <!-- Heart/Activity Icon -->
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-white mb-3">Apple Health Sync</h3>
-          <p class="text-sm text-brandLavender/70 leading-relaxed">
-            Track your progress and sync mindfulness minutes with Apple Health.
-          </p>
-        </div>
-
       </div>
     </section>
-
-    <!-- Contact & Support Section (#contact) -->
-    <section id="contact" class="max-w-7xl mx-auto px-6 py-20 relative scroll-mt-24 border-t border-white/5">
-      <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-brandPink/5 blur-[100px] pointer-events-none"></div>
-
-      <!-- Centered Minimalist Card Component -->
-      <div class="max-w-3xl mx-auto rounded-3xl border border-white/5 bg-gradient-to-b from-brandCard/60 to-brandCard/20 p-8 md:p-12 text-center backdrop-blur-xl relative overflow-hidden group hover:border-brandTeal/20 transition-all duration-300">
-        <!-- Floating details -->
-        <div class="absolute -top-12 -left-12 w-24 h-24 rounded-full bg-brandTeal/10 blur-xl"></div>
-        <div class="absolute -bottom-12 -right-12 w-24 h-24 rounded-full bg-brandPink/10 blur-xl"></div>
-
-        <div class="w-14 h-14 rounded-full bg-white/5 text-brandTeal flex items-center justify-center mx-auto mb-6 border border-white/10 group-hover:scale-105 transition-transform duration-300">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-        </div>
-
-        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Dedicated 24/7 Support</h2>
-        <p class="text-base text-brandLavender/70 mb-8 max-w-md mx-auto leading-relaxed">
-          Have questions or need help? Reach out to our dedicated support team.
-        </p>
-
-        <!-- Clickable and beautifully styled email button -->
-        <a href="mailto:naveenprakash1321@iCloud.com" class="inline-flex items-center space-x-3 px-8 py-4 rounded-full bg-brandNavy/40 hover:bg-brandNavy/70 text-brandTeal hover:text-white border border-brandTeal/30 hover:border-brandTeal transition-all duration-300 group shadow-lg shadow-brandTeal/5 hover:shadow-brandTeal/20 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-brandTeal/50">
-          <svg class="w-5 h-5 group-hover:translate-x-0.5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-          <span class="font-semibold text-sm md:text-base tracking-wide">naveenprakash1321@iCloud.com</span>
-        </a>
-      </div>
-    </section>
-
   </main>
 
-
-  <!-- Footer Section -->
-  <footer class="w-full border-t border-white/5 bg-brandBg mt-auto transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-      
-      <!-- Left side: Copyright -->
-      <span class="text-xs md:text-sm text-brandLavender/50 text-center md:text-left">
-        © 2026 Breath. All rights reserved.
-      </span>
-
-      <!-- Right side: Quick Links pointing to home/privacy -->
-      <div class="flex space-x-8 text-xs md:text-sm font-medium">
-        <a href="#features" class="text-brandLavender/50 hover:text-white transition-colors duration-300">Features</a>
-        <a href="#contact" class="text-brandLavender/50 hover:text-white transition-colors duration-300">Contact</a>
-        <a href="privacy.html" class="text-brandLavender/50 hover:text-brandTeal transition-colors duration-300">Privacy Policy</a>
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-copy">© 2026 Kosai. All rights reserved.</span>
+        <span class="meta-line">Independent local-first software — Breath, Rolo, Waystone.</span>
       </div>
 
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#apps">Apps</a>
+        <a href="breath.html">Breath</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- Core Interactivity Scripts -->
   <script src="app.js"></script>
 </body>
 </html>

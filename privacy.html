@@ -1,205 +1,442 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Breath App</title>
-  <meta name="description" content="We do not collect or take your data. Everything stays inside your phone. Read the Breath app privacy statement.">
-  
-  <!-- Tailwind CSS Play CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandBg: '#121520',
-            brandCard: '#1A1D2A',
-            brandLavender: '#B0CEFF',
-            brandTeal: '#38DEC2',
-            brandPink: '#F26699',
-            brandNavy: '#242E69',
-          },
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
-          backdropBlur: {
-            xs: '2px',
-          }
-        }
-      }
-    }
-  </script>
+  <title>Global Privacy Policy — Kosai (Breath, Rolo, Waystone)</title>
+  <meta name="description" content="Kosai Global Privacy Policy covering Breath, Rolo, Waystone, and all future Kosai applications. Zero backend servers, zero data collection, full regional compliance for USA, EU, UK, China, and worldwide.">
 
-  <!-- Custom CSS file for special transitions, animations & custom glassmorphism details -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
-<body class="bg-brandBg text-white font-sans h-full flex flex-col selection:bg-brandPink/30 selection:text-white antialiased">
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Navigation Bar (Sticky) -->
-  <header class="sticky top-0 z-50 w-full border-b border-white/5 bg-brandBg/80 backdrop-blur-md transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      
-      <!-- Left side: App Logo and Name -->
-      <a href="index.html" class="flex items-center space-x-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brandTeal rounded-lg px-2 py-1">
-        <div class="relative w-9 h-9 flex items-center justify-center bg-brandNavy/30 rounded-lg border border-brandLavender/20 group-hover:border-brandTeal/40 transition-colors duration-300">
-          <div class="absolute inset-0 bg-brandTeal/10 rounded-lg blur-sm group-hover:bg-brandTeal/20 transition-all duration-300"></div>
-          <!-- Wind waves logo matching the app's splash icon -->
-          <svg class="w-6 h-6 text-brandLavender group-hover:text-brandTeal transition-colors duration-300 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 8h16a3.5 3.5 0 0 0 0-7 3.5 3.5 0 0 0-3.5 3.5v.5" />
-            <path d="M2 14h18.5a3.5 3.5 0 0 0 0-7 3.5 3.5 0 0 0-3.5 3.5v.5" />
-            <path d="M2 20h12a3.5 3.5 0 0 0 0-7 3.5 3.5 0 0 0-3.5 3.5v.5" />
-          </svg>
-        </div>
-        <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white to-brandLavender bg-clip-text text-transparent">Breath</span>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Kosai Home">
+        <svg class="brand-mark__icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="2.25" fill="#38DEC2"/>
+        </svg>
+        <span class="brand-mark__name">Kosai</span>
       </a>
 
-      <!-- Center: Nav links pointing back to home section anchors -->
-      <nav class="hidden md:flex items-center space-x-8">
-        <a href="index.html#features" class="nav-link text-sm text-brandLavender/80 hover:text-white transition-colors duration-300 focus:outline-none focus-visible:text-brandTeal font-medium">Features</a>
-        <a href="index.html#contact" class="nav-link text-sm text-brandLavender/80 hover:text-white transition-colors duration-300 focus:outline-none focus-visible:text-brandTeal font-medium">Contact</a>
-        <a href="privacy.html" class="nav-link active-link text-sm text-brandLavender/80 hover:text-white transition-colors duration-300 focus:outline-none focus-visible:text-brandTeal font-medium">Privacy Policy</a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html#apps" class="nav-link">Apps</a>
+        <a href="breath.html" class="nav-link">Breath</a>
+        <a href="privacy.html" class="nav-link is-active" aria-current="page">Privacy</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
       </nav>
 
-      <!-- Right side: CTA Button & Mobile Menu Toggle -->
-      <div class="flex items-center space-x-4">
-        <a href="index.html#download-section" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold tracking-wide bg-gradient-to-r from-brandPink to-pink-500 hover:from-pink-500 hover:to-brandPink text-white shadow-lg shadow-brandPink/15 hover:shadow-brandPink/30 transition-all duration-300 transform hover:-translate-y-[1px] active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-brandPink/50">
-          Download App
-        </a>
-        <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-brandLavender hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-brandTeal">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/>
+      <div class="header-actions">
+        <a href="index.html#apps" class="btn btn--primary btn--sm header-cta">Explore Apps</a>
+        <button
+          id="mobile-menu-btn"
+          class="menu-toggle"
+          type="button"
+          aria-label="Toggle Navigation Menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
           </svg>
         </button>
       </div>
-
     </div>
 
-    <!-- Mobile Drawer Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden w-full border-t border-white/5 bg-brandBg/95 backdrop-blur-lg px-6 py-6 space-y-4 absolute top-20 left-0 shadow-2xl transition-all duration-300 opacity-0 transform -translate-y-2">
-      <a href="index.html#features" class="block py-2 text-base text-brandLavender/80 hover:text-white font-medium focus:outline-none">Features</a>
-      <a href="index.html#contact" class="block py-2 text-base text-brandLavender/80 hover:text-white font-medium focus:outline-none">Contact</a>
-      <a href="privacy.html" class="block py-2 text-base text-brandLavender/80 hover:text-white font-medium focus:outline-none">Privacy Policy</a>
-      <hr class="border-white/5 my-2">
-      <a href="index.html#download-section" class="flex w-full items-center justify-center px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-brandPink to-pink-500 text-white shadow-lg shadow-brandPink/10">
-        Download App
-      </a>
+    <div id="mobile-menu" class="mobile-drawer" hidden>
+      <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+        <a href="index.html#apps" class="mobile-drawer__link">Apps</a>
+        <a href="breath.html" class="mobile-drawer__link">Breath</a>
+        <a href="privacy.html" class="mobile-drawer__link is-active" aria-current="page">Privacy Policy</a>
+        <a href="index.html#contact" class="mobile-drawer__link">Contact</a>
+      </nav>
+      <a href="index.html#apps" class="btn btn--primary mobile-drawer__cta">Explore Apps</a>
     </div>
   </header>
 
-  <!-- PRIVACY VIEW (Standalone Legal Page) -->
-  <main id="privacy-view" class="flex-grow max-w-3xl mx-auto px-6 py-12 md:py-20 flex flex-col space-y-10 focus:outline-none" tabindex="-1">
-    
-    <!-- Top Back Arrow -->
-    <a href="index.html" class="group inline-flex items-center space-x-2 text-brandLavender hover:text-brandTeal font-semibold text-sm transition-colors duration-300 self-start focus:outline-none focus:ring-2 focus:ring-brandTeal/50 rounded-lg px-2.5 py-1.5 border border-white/5 bg-brandCard/40">
-      <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-      </svg>
-      <span>Back to Home</span>
-    </a>
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <!-- Top Action Bar -->
+      <div class="privacy-top-bar">
+        <a href="index.html" class="back-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/>
+            <path d="m12 19-7-7 7-7"/>
+          </svg>
+          <span>Back to Kosai</span>
+        </a>
 
-    <!-- Privacy Header -->
-    <div class="space-y-4 border-b border-white/10 pb-6">
-      <h1 class="text-3xl md:text-4xl font-extrabold text-white">Privacy Policy</h1>
-      <p class="text-sm text-brandLavender/60">Last updated: July 9, 2026</p>
-    </div>
-
-    <!-- Privacy Quick Summary Card -->
-    <div class="p-6 rounded-2xl bg-brandTeal/10 border border-brandTeal/20 text-brandTeal flex items-start space-x-4">
-      <div class="p-2 rounded-xl bg-brandTeal/10 border border-brandTeal/20 mt-0.5 flex-shrink-0">
-        <svg class="w-5 h-5 text-brandTeal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-        </svg>
+        <button id="print-policy-btn" type="button" class="btn btn--secondary btn--sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect width="12" height="8" x="6" y="14"/>
+          </svg>
+          <span>Print / Save PDF</span>
+        </button>
       </div>
-      <div>
-        <h2 class="text-base font-bold text-white mb-1">100% Privacy Guarantee</h2>
-        <p class="text-sm text-brandLavender/80">
-          <strong>We do not take or collect your data.</strong> Everything processed by the Breath application is stored locally inside your phone and never uploaded to remote servers.
-        </p>
-      </div>
-    </div>
 
-    <!-- Legal Body Content -->
-    <div class="space-y-8 text-brandLavender/80 leading-relaxed text-sm md:text-base">
-      
-      <!-- Section 1 -->
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-white flex items-center space-x-3">
-          <span class="text-brandTeal">1.</span>
-          <span>Information We Collect</span>
-        </h2>
-        <p>
-          At Breath, we believe that your breathing patterns and mindfulness habits are deeply personal. **We do not take, gather, or collect your data. Everything stays inside your phone.** Our app is engineered with a strict local-first design philosophy. We do not transmit or store your session logs, custom timings, daily reminders, or breathing performance parameters on remote servers.
-        </p>
-        <p>
-          If you choose to sync your data with Apple Health, we read and write mindfulness minutes directly via the iOS HealthKit framework. This data resides solely on your physical device and your personal iCloud backup (if configured).
-        </p>
-      </section>
-
-      <!-- Section 2 -->
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-white flex items-center space-x-3">
-          <span class="text-brandTeal">2.</span>
-          <span>How We Use Data</span>
-        </h2>
-        <p>
-          Any local data processed by the Breath application is used exclusively to power the app features:
-        </p>
-        <ul class="list-disc pl-6 space-y-2">
-          <li>Calculating and displaying session logs (e.g., duration, number of cycles).</li>
-          <li>Triggering local reminder notifications at your chosen scheduled times.</li>
-          <li>Showing streaks and historical progress to help you form a habit.</li>
-          <li>Integrating and synchronizing session results with Apple Health databases on iOS.</li>
-        </ul>
-        <p>
-          We do not sell, rent, license, or share your somatic data with any third-party advertising companies or data brokers.
-        </p>
-      </section>
-
-      <!-- Section 3 -->
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-white flex items-center space-x-3">
-          <span class="text-brandTeal">3.</span>
-          <span>Contact Us</span>
-        </h2>
-        <p>
-          If you have any questions or compliance inquiries regarding this privacy statement, or if you require assistance with local data settings, please contact our support desk:
-        </p>
-        
-        <!-- Clickable Styled Link displaying support email -->
-        <div class="pt-2">
-          <a href="mailto:naveenprakash1321@iCloud.com" class="inline-flex items-center space-x-2 text-brandTeal hover:underline hover:text-white font-semibold transition-colors duration-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
-            <span>naveenprakash1321@iCloud.com</span>
-          </a>
+      <!-- Policy Title & Scope Metadata -->
+      <div class="privacy-header">
+        <h1 class="display-title" style="font-size: clamp(2.1rem, 4vw, 3.25rem);">Kosai Global Privacy Policy</h1>
+        <div class="privacy-meta-row">
+          <span><strong>Effective Date:</strong> November 28, 2026</span>
+          <span><strong>Applies to:</strong> Kosai — Breath, Rolo, Waystone, and all current &amp; future Kosai applications</span>
         </div>
-      </section>
+      </div>
 
+      <!-- Region Quick-Jump Bar -->
+      <nav class="region-nav" aria-label="Jump to regional privacy disclosures">
+        <span class="region-nav__label">Jump to region:</span>
+        <a href="#store-disclosures" class="region-pill">App Store Summary</a>
+        <a href="#usa" class="region-pill">United States (USA)</a>
+        <a href="#europe" class="region-pill">Europe (EEA &amp; Switzerland)</a>
+        <a href="#uk" class="region-pill">United Kingdom (UK)</a>
+        <a href="#china" class="region-pill">China (PIPL / DSL)</a>
+        <a href="#global" class="region-pill">Rest of World</a>
+      </nav>
+
+      <!-- 2-Column Sticky TOC + Legal Body -->
+      <div class="privacy-layout">
+        <aside class="privacy-toc" aria-label="Privacy Policy Table of Contents">
+          <h2 class="privacy-toc__heading">On this page</h2>
+          <ol class="privacy-toc__list">
+            <li><a href="#store-disclosures" class="privacy-toc__link">Store Compliance Summary</a></li>
+            <li><a href="#scope" class="privacy-toc__link">1. Scope &amp; Covered Apps</a></li>
+            <li><a href="#architecture" class="privacy-toc__link">2. Zero-Server Architecture</a></li>
+            <li><a href="#on-device" class="privacy-toc__link">3. On-Device Data &amp; Permissions</a></li>
+            <li><a href="#support" class="privacy-toc__link">4. Website &amp; Email Support</a></li>
+            <li><a href="#usa" class="privacy-toc__link">5. United States (USA)</a></li>
+            <li><a href="#europe" class="privacy-toc__link">6. Europe (EEA &amp; Switzerland)</a></li>
+            <li><a href="#uk" class="privacy-toc__link">7. United Kingdom (UK)</a></li>
+            <li><a href="#china" class="privacy-toc__link">8. China, Hong Kong &amp; Taiwan</a></li>
+            <li><a href="#global" class="privacy-toc__link">9. Rest of World</a></li>
+            <li><a href="#updates-contact" class="privacy-toc__link">10. Children, Updates &amp; Contact</a></li>
+          </ol>
+        </aside>
+
+        <article class="privacy-body">
+          <!-- Plain-English Zero-Data Guarantee -->
+          <div class="guarantee-box">
+            <div class="guarantee-box__badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>Zero-Data Architecture Guarantee</span>
+            </div>
+            <h2 class="guarantee-box__title">Everything stays inside your phone.</h2>
+            <p class="guarantee-box__text">
+              <strong>We do not collect, take, transmit, sell, or share your personal data.</strong> Kosai applications—including <strong>Breath</strong>, <strong>Rolo</strong>, and <strong>Waystone</strong>—operate 100% locally on your device with no backend servers, no user accounts, no analytics trackers, and no advertising networks.
+            </p>
+          </div>
+
+          <!-- Store Compliance Matrix -->
+          <section id="store-disclosures" class="policy-section">
+            <h2 class="policy-section__heading">App Store &amp; Play Store Privacy Summary</h2>
+            <p>
+              For clarity across Apple App Store Privacy ("Data Not Collected") and Google Play Data Safety ("No data collected · No data shared") disclosures, the table below summarizes how all Kosai applications handle every standard data category:
+            </p>
+            <div class="table-wrap">
+              <table class="compliance-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Data Category</th>
+                    <th scope="col">Collected by Kosai</th>
+                    <th scope="col">Shared with Third Parties</th>
+                    <th scope="col">Storage Location</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Contact Info &amp; User Accounts</th>
+                    <td class="cell-status">Not Collected</td>
+                    <td>None</td>
+                    <td>No accounts exist</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Health, Fitness &amp; Wellness Logs</th>
+                    <td class="cell-status">Not Collected</td>
+                    <td>None</td>
+                    <td>On-device sandbox &amp; optional OS HealthKit</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Personal Entries, Notes &amp; Progress</th>
+                    <td class="cell-status">Not Collected</td>
+                    <td>None</td>
+                    <td>On-device sandbox only</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Location (Precise or Coarse)</th>
+                    <td class="cell-status">Not Collected</td>
+                    <td>None</td>
+                    <td>Not accessed</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Device Identifiers &amp; Advertising IDs</th>
+                    <td class="cell-status">Not Collected</td>
+                    <td>None</td>
+                    <td>No ad or tracking SDKs</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Usage Analytics &amp; Crash Diagnostics</th>
+                    <td class="cell-status">Not Collected</td>
+                    <td>None</td>
+                    <td>No telemetry SDKs embedded</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section 1 -->
+          <section id="scope" class="policy-section">
+            <h2 class="policy-section__heading">1. Scope &amp; Covered Applications</h2>
+            <p>
+              This Global Privacy Policy applies to all software applications, utilities, and companion websites published under the <strong>Kosai</strong> parent studio name, including:
+            </p>
+            <ul class="policy-list">
+              <li><strong>Breath</strong> — Somatic mindfulness and guided breathing application.</li>
+              <li><strong>Rolo</strong> — Local-first personal utility application.</li>
+              <li><strong>Waystone</strong> — Local-first mindful tracking and milestone companion application.</li>
+              <li><strong>Future Kosai Applications</strong> — All subsequent applications released under the Kosai studio banner are governed automatically by this policy unless a specific application expressly publishes a separate supplemental notice.</li>
+            </ul>
+            <p>
+              Throughout this policy, "Kosai", "we", "us", and "our" refer to the independent developer publishing the Kosai application suite, reachable at <a href="mailto:naveenprakash1321@iCloud.com" class="inline-link">naveenprakash1321@iCloud.com</a>.
+            </p>
+          </section>
+
+          <!-- Section 2 -->
+          <section id="architecture" class="policy-section">
+            <h2 class="policy-section__heading">2. Zero-Server, Local-First Architecture</h2>
+            <p>
+              Every Kosai application is architected from the ground up so that <strong>your information never leaves your physical device</strong>. Specifically:
+            </p>
+            <ul class="policy-list">
+              <li><strong>No Backend Servers:</strong> Kosai does not operate remote application servers, cloud databases, or user sync endpoints.</li>
+              <li><strong>No User Accounts:</strong> You are never required to create an account, sign in, or provide an email address, phone number, or name to use any Kosai app.</li>
+              <li><strong>No Analytics or Behavioral Tracking:</strong> Kosai apps do not embed third-party analytics SDKs, session-replay tools, fingerprinting scripts, or advertising networks.</li>
+              <li><strong>No Cross-App or Cross-Site Tracking:</strong> We do not track you across apps or websites owned by other companies (matching Apple App Tracking Transparency definitions, tracking is completely absent).</li>
+            </ul>
+          </section>
+
+          <!-- Section 3 -->
+          <section id="on-device" class="policy-section">
+            <h2 class="policy-section__heading">3. On-Device Data, Device Permissions &amp; Deletion</h2>
+            <p>
+              When you use <strong>Breath</strong>, <strong>Rolo</strong>, <strong>Waystone</strong>, or future Kosai apps, any preferences, schedules, logs, or entries you create are saved strictly inside your device's encrypted application sandbox. Kosai cannot view, access, intercept, or retrieve this local data.
+            </p>
+            <h3 class="policy-section__subheading">Optional OS-Level Integrations</h3>
+            <ul class="policy-list">
+              <li>
+                <strong>Apple HealthKit &amp; Google Health Connect:</strong> If you explicitly enable Health sync in an app such as Breath, the app reads or writes mindful minutes directly through Apple HealthKit (iOS) or Health Connect (Android) on your device. <strong>In accordance with Apple HealthKit requirements, Kosai never transmits HealthKit data to external servers, never shares it with third parties, and never uses it for advertising, marketing, or data mining.</strong>
+              </li>
+              <li>
+                <strong>Local Notifications:</strong> Daily reminders and pause prompts are scheduled offline by your device's operating system. Kosai does not collect push notification device tokens or send remote notifications.
+              </li>
+              <li>
+                <strong>Operating System Backups &amp; Store Diagnostics:</strong> If you enable Apple iCloud Backup, Google One Backup, or OS-level opt-in crash diagnostics in your device settings, those system-level services are governed exclusively by Apple's or Google's privacy policies, not by Kosai.
+              </li>
+            </ul>
+            <h3 class="policy-section__subheading">Deleting Your Local Data</h3>
+            <p>
+              Because all application data lives strictly on your phone, you hold complete control at all times. You may permanently delete all locally stored data at any moment by using any in-app reset control (where provided), clearing the app's storage in device settings, or uninstalling the application.
+            </p>
+          </section>
+
+          <!-- Section 4 -->
+          <section id="support" class="policy-section">
+            <h2 class="policy-section__heading">4. Kosai Website &amp; Voluntary Support Communications</h2>
+            <p>
+              <strong>Static Website:</strong> This Kosai website is purely informational static HTML, CSS, and client-side JavaScript. It sets <strong>no advertising or analytics cookies</strong>, stores no local tracking identifiers, and runs no third-party tracking scripts.
+            </p>
+            <p>
+              <strong>Voluntary Support Emails:</strong> If you choose to email us directly at <a href="mailto:naveenprakash1321@iCloud.com" class="inline-link">naveenprakash1321@iCloud.com</a> for technical support, accessibility assistance, or privacy inquiries, we receive only your email address and the message contents you voluntarily send. We use that correspondence exclusively to answer your request, never add it to marketing lists, never sell or share it, and permanently delete the email thread upon your request.
+            </p>
+          </section>
+
+          <!-- Section 5: USA -->
+          <section id="usa" class="policy-section">
+            <h2 class="policy-section__heading">5. United States Privacy Disclosures (USA)</h2>
+            <p>
+              This section provides supplemental disclosures required under United States federal and state privacy laws for residents of the United States.
+            </p>
+
+            <h3 class="policy-section__subheading">California (CCPA &amp; CPRA)</h3>
+            <p>
+              Under the California Consumer Privacy Act as amended by the California Privacy Rights Act (<strong>CCPA / CPRA</strong>), Kosai discloses the following for the preceding 12 months across all Kosai applications:
+            </p>
+            <div class="table-wrap">
+              <table class="compliance-table">
+                <thead>
+                  <tr>
+                    <th scope="col">CCPA / CPRA Statutory Disclosure</th>
+                    <th scope="col">Kosai Practice</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Categories of Personal Information Collected</th>
+                    <td>None (zero personal information collected by Kosai apps)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Categories of Sensitive Personal Information Collected</th>
+                    <td>None (any wellness/health records stay 100% on-device)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Personal Information Sold or Shared for Cross-Context Advertising</th>
+                    <td>None — Kosai does not sell or share personal information, including of consumers under 16</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Financial Incentives Offered</th>
+                    <td>None</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              California residents hold the right to know, access, correct, delete, limit the use of sensitive personal information, opt out of sale/sharing, and be free from discrimination for exercising privacy rights. Because Kosai holds no app data on servers, deleting data on your device immediately removes all app records; for any voluntary support emails, contact <a href="mailto:naveenprakash1321@iCloud.com" class="inline-link">naveenprakash1321@iCloud.com</a>.
+            </p>
+
+            <h3 class="policy-section__subheading">Other U.S. State Privacy Laws</h3>
+            <p>
+              Kosai fully complies with comprehensive U.S. state privacy statutes, including the Virginia Consumer Data Protection Act (<strong>VCDPA</strong>), Colorado Privacy Act (<strong>CPA</strong>), Connecticut Data Privacy Act (<strong>CTDPA</strong>), Utah Consumer Privacy Act (<strong>UCPA</strong>), Texas Data Privacy and Security Act (<strong>TDPSA</strong>), Oregon Consumer Privacy Act (<strong>OCPA</strong>), Montana (<strong>MTCDPA</strong>), Florida (<strong>FDBR</strong>), Delaware (<strong>DPDPA</strong>), New Jersey (<strong>NJDPA</strong>), Tennessee, Iowa, Indiana, Minnesota, Maryland, Nebraska, New Hampshire, and similar state laws. Kosai conducts <strong>zero targeted advertising, zero sale of personal data, and zero profiling</strong> in furtherance of decisions producing legal or similarly significant effects.
+            </p>
+
+            <h3 class="policy-section__subheading">Federal Laws: COPPA &amp; Consumer Wellness Notice</h3>
+            <ul class="policy-list">
+              <li><strong>Children's Online Privacy Protection Act (COPPA):</strong> Kosai apps collect zero personal information from anyone, including children under the age of 13.</li>
+              <li><strong>Non-HIPAA Wellness Clarification:</strong> Kosai apps such as Breath are general consumer mindfulness and personal utility tools, not medical devices, and Kosai is not a "Covered Entity" or "Business Associate" under the Health Insurance Portability and Accountability Act (<strong>HIPAA</strong>). All local wellness records remain solely under your control on your personal device.</li>
+            </ul>
+          </section>
+
+          <!-- Section 6: Europe -->
+          <section id="europe" class="policy-section">
+            <h2 class="policy-section__heading">6. European Economic Area &amp; Switzerland (Europe)</h2>
+            <p>
+              If you reside in the European Economic Area (<strong>EEA</strong> — EU member states plus Iceland, Liechtenstein, and Norway) or <strong>Switzerland</strong>, your personal data is protected by the General Data Protection Regulation (<strong>GDPR</strong>, Regulation (EU) 2016/679) and the Swiss Federal Act on Data Protection (<strong>FADP</strong>).
+            </p>
+            <ul class="policy-list">
+              <li><strong>Data Controller:</strong> The independent developer of Kosai (<a href="mailto:naveenprakash1321@iCloud.com" class="inline-link">naveenprakash1321@iCloud.com</a>) acts as Data Controller solely in the narrow case where you voluntarily send a support email. Inside Kosai mobile applications, Kosai does not collect or control any personal data.</li>
+              <li><strong>Legal Basis (Art. 6 GDPR):</strong> Because Kosai apps process zero personal data on our infrastructure, no server-side processing occurs. For voluntary support emails you initiate, our legal basis is your consent and our legitimate interest in answering your direct inquiry (Art. 6(1)(a) and 6(1)(f) GDPR).</li>
+              <li><strong>No International Data Transfers (Chapter V GDPR):</strong> Application data generated within Breath, Rolo, Waystone, or future Kosai apps never leaves your physical device, meaning zero cross-border transfers occur.</li>
+              <li><strong>No Automated Decision-Making (Art. 22 GDPR):</strong> Kosai performs zero automated profiling or algorithmic decision-making.</li>
+              <li><strong>Your Rights (Arts. 15–22 GDPR):</strong> You have the right to access, rectification, erasure ("right to be forgotten"), restriction of processing, data portability, objection, and withdrawal of consent. To delete app data, uninstall the app; to delete support emails, contact us.</li>
+              <li><strong>Supervisory Authority:</strong> You have the right to lodge a complaint with your local EU/EEA Data Protection Authority or, in Switzerland, the Federal Data Protection and Information Commissioner (<strong>FDPIC</strong>).</li>
+            </ul>
+          </section>
+
+          <!-- Section 7: United Kingdom -->
+          <section id="uk" class="policy-section">
+            <h2 class="policy-section__heading">7. United Kingdom (UK)</h2>
+            <p>
+              For residents of the United Kingdom, this policy complies with the <strong>UK GDPR</strong> and the <strong>Data Protection Act 2018</strong>.
+            </p>
+            <ul class="policy-list">
+              <li><strong>Zero Collection &amp; Zero UK External Transfers:</strong> Kosai apps collect no personal data and never transfer application data outside the United Kingdom or off your personal device.</li>
+              <li><strong>UK Data Subject Rights:</strong> You retain full rights of access, rectification, erasure, restriction, data portability, and objection regarding any voluntary support email sent to <a href="mailto:naveenprakash1321@iCloud.com" class="inline-link">naveenprakash1321@iCloud.com</a>.</li>
+              <li><strong>Right to Complain to the ICO:</strong> If you have a concern regarding our privacy practices, you may contact us first or lodge a complaint directly with the UK supervisory authority, the <strong>Information Commissioner's Office (ICO)</strong>, at <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer" class="inline-link">ico.org.uk</a>.</li>
+            </ul>
+          </section>
+
+          <!-- Section 8: China -->
+          <section id="china" class="policy-section">
+            <h2 class="policy-section__heading">8. People's Republic of China, Hong Kong &amp; Taiwan</h2>
+            <p>
+              This section sets out clear disclosures in accordance with applicable regional data protection frameworks across Mainland China, Hong Kong SAR, and Taiwan.
+            </p>
+
+            <h3 class="policy-section__subheading">Mainland China (PIPL, Data Security Law &amp; Cybersecurity Law)</h3>
+            <p>
+              In alignment with the Personal Information Protection Law of the People's Republic of China (<strong>PIPL</strong>, including Article 17 transparency requirements), the Data Security Law (<strong>DSL</strong>), and the Cybersecurity Law (<strong>CSL</strong>):
+            </p>
+            <ul class="policy-list">
+              <li><strong>Personal Information Handler &amp; Contact:</strong> Kosai (<a href="mailto:naveenprakash1321@iCloud.com" class="inline-link">naveenprakash1321@iCloud.com</a>) serves as the contact for all privacy inquiries.</li>
+              <li><strong>Zero Collection of Personal &amp; Sensitive Information:</strong> Kosai applications do not collect, store, or upload personal information or Sensitive Personal Information (such as biometric, medical, or health status data). Optional mindfulness or wellness entries remain exclusively within your phone's local storage.</li>
+              <li><strong>Separate Consent for Optional Device Permissions:</strong> Kosai does not seek remote data consent. Where your operating system prompts for permission—such as local notifications or optional Apple Health integration—that permission is granted directly through your phone's OS settings and may be revoked at any time.</li>
+              <li><strong>Zero Cross-Border Data Transfers:</strong> Because all Kosai app data remains strictly inside your device inside Mainland China and is never transmitted to any external server, no cross-border transfer of personal information occurs under Chapter III of the PIPL.</li>
+              <li><strong>Protection of Minors Under Age 14:</strong> Kosai collects zero personal information from minors under 14 years of age, and requires no guardian registration or account creation.</li>
+              <li><strong>Statutory Rights (Chapter IV PIPL):</strong> You hold the full right to know, decide, access, copy, correct, supplement, delete, and withdraw consent regarding your information. Local app data can be erased instantly on your device; voluntary support correspondence is deleted upon email request.</li>
+            </ul>
+
+            <h3 class="policy-section__subheading">Hong Kong SAR &amp; Taiwan</h3>
+            <p>
+              For users in Hong Kong SAR (governed by the Personal Data (Privacy) Ordinance — <strong>PDPO</strong>) and Taiwan (governed by the Personal Data Protection Act — <strong>PDPA</strong>), Kosai collects no personal data through its applications, conducts no direct marketing, and performs no third-party data transfers.
+            </p>
+          </section>
+
+          <!-- Section 9: Rest of World -->
+          <section id="global" class="policy-section">
+            <h2 class="policy-section__heading">9. Rest of World (Global Compliance)</h2>
+            <p>
+              Because Kosai's local-only, zero-server design eliminates personal data collection and cross-border transmission entirely, our applications inherently satisfy or exceed strict data minimization and data residency requirements worldwide, including:
+            </p>
+            <ul class="policy-list">
+              <li><strong>Canada (PIPEDA &amp; Quebec Law 25):</strong> Zero personal information collected, used, or disclosed for commercial activity; no automated decision-making or cross-provincial server storage.</li>
+              <li><strong>Brazil (LGPD — Law No. 13.709/2018):</strong> Zero processing of personal or sensitive health data on developer servers; full support for Article 18 data subject rights.</li>
+              <li><strong>India (Digital Personal Data Protection Act, 2023 — DPDP Act):</strong> Kosai collects zero digital personal data through its applications and conducts no behavioral tracking or targeted advertising directed at children or adults.</li>
+              <li><strong>Japan (APPI — Act on the Protection of Personal Information):</strong> Zero acquisition of personal information or special care-required personal information; zero third-party provision.</li>
+              <li><strong>South Korea (PIPA — Personal Information Protection Act):</strong> Zero collection, retention, outsourcing, or overseas transfer of personal data.</li>
+              <li><strong>Australia (Privacy Act 1988 &amp; Australian Privacy Principles — APPs):</strong> Full adherence to APP 1, APP 3, and APP 8 through complete local-only execution and zero overseas disclosure.</li>
+              <li><strong>Singapore (PDPA — Personal Data Protection Act):</strong> Zero collection, use, or disclosure of personal data by Kosai applications.</li>
+            </ul>
+          </section>
+
+          <!-- Section 10: Children, Updates & Contact -->
+          <section id="updates-contact" class="policy-section">
+            <h2 class="policy-section__heading">10. Children's Privacy, Policy Updates &amp; Contact</h2>
+            <p>
+              <strong>Children's Privacy:</strong> Because Kosai applications contain no social feeds, no advertising, no user accounts, and no data collection mechanisms, they do not knowingly or unknowingly gather personal data from children of any age in any jurisdiction.
+            </p>
+            <p>
+              <strong>Changes to This Policy:</strong> As Kosai launches new applications alongside Breath, Rolo, and Waystone, or as global privacy regulations evolve, we may update this policy and revise the Effective Date at the top of the page. Any future Kosai app will always clearly state whether it continues to follow this zero-collection architecture.
+            </p>
+            <p>
+              <strong>Contact Kosai Privacy Desk:</strong> For any questions, regional compliance inquiries, or requests to delete a voluntary support email thread, please contact:
+            </p>
+            <div>
+              <a href="mailto:naveenprakash1321@iCloud.com" class="btn btn--primary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <span>naveenprakash1321@iCloud.com</span>
+              </a>
+            </div>
+          </section>
+        </article>
+      </div>
     </div>
   </main>
 
-  <!-- Footer Section -->
-  <footer class="w-full border-t border-white/5 bg-brandBg mt-auto transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-      
-      <!-- Left side: Copyright -->
-      <span class="text-xs md:text-sm text-brandLavender/50 text-center md:text-left">
-        © 2026 Breath. All rights reserved.
-      </span>
-
-      <!-- Right side: Quick Links pointing to home/privacy -->
-      <div class="flex space-x-8 text-xs md:text-sm font-medium">
-        <a href="index.html#features" class="text-brandLavender/50 hover:text-white transition-colors duration-300">Features</a>
-        <a href="index.html#contact" class="text-brandLavender/50 hover:text-white transition-colors duration-300">Contact</a>
-        <a href="privacy.html" class="text-brandLavender/50 hover:text-brandTeal transition-colors duration-300">Privacy Policy</a>
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-copy">© 2026 Kosai. All rights reserved.</span>
+        <span class="meta-line">Independent local-first software — Breath, Rolo, Waystone.</span>
       </div>
 
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="index.html#apps">Apps</a>
+        <a href="breath.html">Breath</a>
+        <a href="privacy.html" class="is-active" aria-current="page">Privacy Policy</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- Core Interactivity Scripts -->
   <script src="app.js"></script>
 </body>
 </html>
